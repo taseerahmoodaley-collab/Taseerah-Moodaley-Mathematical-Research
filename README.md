@@ -38,6 +38,29 @@ Results are classified as:
 - Conjectural: Proposed but not yet proved.
 - Open: Requires further investigation.
 
+## Evidence hierarchy
+
+The research should be read in the following dependency order:
+
+1. **Exact arithmetic and combinatorics**: character labels, orbit counts,
+   residue classes, and elimination identities.
+2. **Reproducible finite-field or modular evidence**: candidate surfaces,
+   rank checks, and obstruction searches.
+3. **Characteristic-zero derivations**: explicit cycles or ideal
+   constructions, exact nonvanishing, and algebraic rank calculations.
+4. **Published theorem claims**: only after the characteristic-zero
+   derivations are complete and independently reproducible.
+
+The newer manuscripts may reuse exact older computations, but they must not
+reinterpret modular rank, finite-field zero-hit searches, or bitmask coverage
+as a characteristic-zero proof. Fermat-30, Fermat-70, the MOD-30 lane work,
+and Riemann/Mersenne investigations are separate research tracks.
+
+For the current correction record, see
+`05_Python_Verification/RESEARCH_STATUS.md`.
+
+Copyright and reuse terms are stated in [`COPYRIGHT.md`](COPYRIGHT.md).
+
 Purpose
 
 This repository serves as the central archive for the research manuscripts, mathematical derivations, computational verification scripts, supporting literature, corrections and ongoing investigations.

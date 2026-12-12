@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+
+\title{An Algebraic and Computational Audit for the Fermat-70 Search}
+\author{Taseerah Moodaley}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records an elimination identity and the scope of two finite-field
+computations related to the degree-$70$ Fermat fourfold. The identity is exact
+for the displayed equations. The computations are exploratory searches over
+restricted candidates and do not prove nonexistence of algebraic surfaces or
+resolve a characteristic-zero Hodge conjecture.
+\end{abstract}
+
+\section{The resultant identity}
+Let
+\[
+ F_{26}=P x_5+Qx_2+Rx_2^4,\qquad
+ F_{64}=(T+Ux_2^3)x_5+S,
+\]
+and put \(B=Qx_2+Rx_2^4\), \(C=T+Ux_2^3\). The Sylvester determinant in
+\(x_5\) is
+\[
+ \operatorname{Res}_{x_5}(F_{26},F_{64})
+ =\det\begin{pmatrix}P&B\\C&S\end{pmatrix}
+ =PS-TQx_2-(TR+UQ)x_2^4-URx_2^7.
+\]
+The corresponding identity, with the sign fixed, is
+\[
+ P F_{64}-C F_{26}=PS-CB
+ =\operatorname{Res}_{x_5}(F_{26},F_{64}).
+\]
+The resultant has degree seven in \(x_2\) when \(UR\ne0\). If \(UR=0\),
+its degree can drop further: the quartic case requires \(TR+UQ\ne0\);
+when \(U=R=0\), it is linear only if \(TQ\ne0\).
+
+On the parameter stratum \(P=0\), a common solution must first satisfy
+\(B=0\). For such an \(x_2\), the second equation is \(Cx_5+S=0\):
+there is one \(x_5\) if \(C\ne0\), every \(x_5\) if \(C=S=0\), and no
+\(x_5\) if \(C=0\) but \(S\ne0\). The specialized resultant condition
+\(-BC=0\) by itself can include extraneous points when \(C=0\) and \(B\ne0\).
+
+\section{Finite-field search scope}
+For \(x\in\mathbb F_{281}^{\times}\), the set of values of \(x^{70}\) is
+\[
+ \{1,53,228,280\},
+\]
+not \(\{1,60,220,280\}\). The repository scan
+\texttt{Fermat70\_CRT\_Hunter\_v16.py} uses seeded random samples to find
+candidate relations and tests selected finite-field slices. A verified run
+tested 32 candidate overlaps across the 24 primitive \(70\)-th roots and
+reported zero hits and zero recorded vertical fibers. This is an experimental
+result for that run, not an exhaustive search over all polynomials or
+geometric surfaces. In particular, the script searches degree-seven buckets;
+it does not establish a result for degrees \(d\leq5\).
+
+\section{Monomial matrix enumeration}
+The accompanying enumerator exhaustively groups degree-two top and degree-one
+bottom monomials by their weight shift and counts full-variable column triples.
+With no divisibility restriction it finds 17 triples. Restricting to
+nondivisible top/bottom pairs gives 13; restricting to pairs where the bottom
+divides the top gives 0. Thus the count 13 describes only the nondivisible
+subfamily used by \texttt{Fermat70\_MersenneMatrixHunter.py}; it is not the
+count for all pure-monomial matrices. These counts do not test whether any
+rank-one locus is contained in the Fermat hypersurface.
+
+\end{document}
